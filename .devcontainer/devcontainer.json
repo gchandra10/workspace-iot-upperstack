@@ -1,0 +1,49 @@
+{
+    "name": "IoT Upper Stack Development Container",
+    "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:1": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true
+        },
+        "ghcr.io/devcontainers/features/aws-cli:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+            "version": "latest",
+            "installDockerCompose": true
+        }
+    },
+    "postCreateCommand": "apt-get update && apt-get install -y jq htop mosquitto-clients && pip install uv && uv pip install ruff pytest duckdb parquet-tools visidata csvkit paho-mqtt influxdb-client boto3 pandas polars --system",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.debugpy",
+                "charliermarsh.ruff",
+                "amazonwebservices.aws-toolkit-vscode",
+                "ms-azuretools.vscode-docker",
+                "mtxr.sqltools",
+                "mechatroner.rainbow-csv",
+                "dvirtz.parquet-viewer",
+                "tamasfe.even-better-toml",
+                "influxdata.flux",
+                "grafana.vscode-grafana",
+                "emqx.mqtt-client-vscode",
+                "clinyong.vscode-data-preview"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.ruff": "explicit",
+                    "source.organizeImports.ruff": "explicit"
+                },
+                "rainbow_csv.autodetect": true,
+                "evenBetterToml.formatter.alignEntries": true
+            }
+        }
+    },
+    "remoteUser": "root",
+    "forwardPorts": [1883, 8086, 3000, 8883]
+}
