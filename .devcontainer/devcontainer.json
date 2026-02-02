@@ -1,10 +1,13 @@
 {
-    "name": "IoT Upper Stack Development Container",
+    "name": "IoT Upper Stack - AWS & Python",
     "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:1": {
             "installZsh": true,
-            "configureZshAsDefaultShell": true
+            "configureZshAsDefaultShell": true,
+            "installYarn": false,
+            "installOhMyZsh": true,
+            "upgradePackages": false
         },
         "ghcr.io/devcontainers/features/aws-cli:1": {
             "version": "latest"
@@ -14,7 +17,9 @@
             "installDockerCompose": true
         }
     },
-    "postCreateCommand": "apt-get update && apt-get install -y jq htop mosquitto-clients && pip install uv && uv pip install ruff pytest duckdb parquet-tools visidata csvkit paho-mqtt influxdb-client boto3 pandas polars --system",
+    // Reliability fix: remove broken yarn list before updating
+    "onCreateCommand": "rm -f /etc/apt/sources.list.d/yarn.list",
+    "postCreateCommand": "apt-get update && apt-get install -y jq htop mosquitto-clients && curl -LsSf https://astral.sh/uv/install.sh | sh && /root/.local/bin/uv pip install --system ruff pytest duckdb parquet-tools visidata csvkit paho-mqtt influxdb-client boto3 pandas polars",
     "customizations": {
         "vscode": {
             "extensions": [
@@ -45,5 +50,5 @@
         }
     },
     "remoteUser": "root",
-    "forwardPorts": [1883, 8086, 3000, 8883]
+    "forwardPorts": [1883, 8086, 3000, 8883, 5000, 8000]
 }
